@@ -78,9 +78,7 @@ or finalized-sentence events.
 
 ## Known limitation
 
-Cancelling while call creation is in flight ends the session locally. If creation
-then succeeds, the SDK sends a best-effort stop request that this backend proxies.
-Microphone or connection setup failures also end the session locally, but SDK
-3.0.1 does not send a stop request for those failures. In either case, a call that
-nobody joined can stay in `registered` until the backend's not-joined timeout
-clears it.
+If you cancel while call creation is in flight, the SDK sends a best-effort stop
+request once it receives the call ID. If microphone or connection setup fails,
+the session ends locally. Retell's not-joined timeout clears any unjoined call
+that stays in `registered`.
